@@ -70,13 +70,13 @@ class ReviewService:
         if not knowledge:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="知识条目不存在"
+                detail="制度条目不存在"
             )
         
         if knowledge.review_status != "pending":
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="该知识条目已复核"
+                detail="该制度条目已复核"
             )
         
         if review_data.new_category_id is not None:
@@ -84,7 +84,7 @@ class ReviewService:
             if not category:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
-                    detail="新分类不存在"
+                    detail="新制度目录不存在"
                 )
             knowledge.category_id = review_data.new_category_id
         
@@ -112,13 +112,13 @@ class ReviewService:
         if not knowledge:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="知识条目不存在"
+                detail="制度条目不存在"
             )
         
         if knowledge.review_status != "pending":
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="该知识条目已复核"
+                detail="该制度条目已复核"
             )
         
         knowledge.review_status = "rejected"

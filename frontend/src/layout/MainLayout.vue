@@ -9,7 +9,7 @@
     >
       <div class="logo">
         <BookOutlined class="logo-icon" />
-        <span v-if="!collapsed">知识管理系统</span>
+        <span v-if="!collapsed">制度复核追踪</span>
       </div>
       <a-menu
         theme="dark"
@@ -27,31 +27,31 @@
           <template #icon>
             <BookOutlined2 />
           </template>
-          <span>知识条目</span>
+          <span>制度条目</span>
         </a-menu-item>
         <a-menu-item key="MyKnowledge" v-if="hasRole(['employee', 'supervisor'])">
           <template #icon>
             <FileTextOutlined />
           </template>
-          <span>我的知识</span>
+          <span>我的提交</span>
         </a-menu-item>
         <a-menu-item key="Reading" v-if="hasRole(['admin', 'employee', 'supervisor'])">
           <template #icon>
             <ReadOutlined />
           </template>
-          <span>阅读记录</span>
+          <span>阅读确认</span>
         </a-menu-item>
         <a-menu-item key="Review" v-if="hasRole(['supervisor'])">
           <template #icon>
             <AuditOutlined />
           </template>
-          <span>复核管理</span>
+          <span>到期复核</span>
         </a-menu-item>
         <a-menu-item key="Categories" v-if="hasRole(['admin'])">
           <template #icon>
             <FolderOutlined />
           </template>
-          <span>分类管理</span>
+          <span>制度目录</span>
         </a-menu-item>
         <a-menu-item key="Groups" v-if="hasRole(['admin'])">
           <template #icon>

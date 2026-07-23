@@ -4,7 +4,7 @@ from typing import Optional
 
 class Settings(BaseSettings):
     API_V1_STR: str = "/api"
-    PROJECT_NAME: str = "办公知识分类管理系统"
+    PROJECT_NAME: str = "企业制度知识复核与阅读追踪系统"
     BACKEND_PORT: int = 8009
     FRONTEND_PORT: int = 8079
 

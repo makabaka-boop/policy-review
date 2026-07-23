@@ -421,7 +421,7 @@ const handleActivate = async (id: number) => {
 const handleDelete = async (id: number) => {
   Modal.confirm({
     title: '确认删除',
-    content: '删除后无法恢复，该分类下的知识条目将一并删除，确定要删除吗？',
+    content: '删除后无法恢复，该目录下的制度条目将一并删除，确定要删除吗？',
     okType: 'danger',
     async onOk() {
       const success = await categoryStore.remove(id)

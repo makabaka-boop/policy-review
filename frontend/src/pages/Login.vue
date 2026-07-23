@@ -3,8 +3,8 @@
     <div class="login-box">
       <div class="login-header">
         <BookOutlined class="logo-icon" />
-        <h1>知识分类管理系统</h1>
-        <p>办公知识分类、条目归属、阅读状态管理</p>
+        <h1>企业制度知识复核与阅读追踪系统</h1>
+        <p>制度条目归口、阅读确认、到期复审闭环</p>
       </div>
       <a-form
         ref="formRef"

@@ -4,7 +4,7 @@
       <a-col :xs="24" :sm="12" :lg="6">
         <a-card class="stat-card">
           <a-statistic
-            title="知识条目总数"
+            title="制度条目总数"
             :value="stats.total_count"
             :value-style="{ color: '#1890ff' }"
           >
@@ -99,7 +99,7 @@
 
     <a-row :gutter="[16, 16]" style="margin-top: 16px">
       <a-col :xs="24" :lg="12">
-        <a-card title="最新知识" :bordered="false">
+        <a-card title="最新制度条目" :bordered="false">
           <a-list
             :data-source="recentKnowledge"
             :loading="loading"

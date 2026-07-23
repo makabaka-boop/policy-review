@@ -140,7 +140,7 @@
 
     <a-modal
       v-model:open="detailModalVisible"
-      title="知识详情"
+      title="制度详情"
       width="800px"
     >
       <template #footer v-if="currentDetail && currentDetail.review_status === 'pending'">
@@ -177,7 +177,7 @@
       @ok="handleApprove"
       :confirm-loading="submitting"
     >
-      <p>确定要通过这条知识条目吗？</p>
+      <p>确定要通过这条制度条目吗？</p>
       <a-form layout="vertical">
         <a-form-item label="修改分类（可选）">
           <a-tree-select
@@ -202,7 +202,7 @@
       @ok="handleReject"
       :confirm-loading="submitting"
     >
-      <p>确定要驳回这条知识条目吗？</p>
+      <p>确定要驳回这条制度条目吗？</p>
       <a-form layout="vertical">
         <a-form-item label="驳回原因" required>
           <a-textarea v-model:value="rejectForm.remark" :rows="3" placeholder="请输入驳回原因" />
@@ -423,7 +423,7 @@ const batchApprove = () => {
   if (selectedRowKeys.value.length === 0) return
   Modal.confirm({
     title: '批量通过',
-    content: `确定要通过选中的 ${selectedRowKeys.value.length} 条知识条目吗？`,
+    content: `确定要通过选中的 ${selectedRowKeys.value.length} 条制度条目吗？`,
     async onOk() {
       const data: ReviewBatchRequest = {
         knowledge_ids: selectedRowKeys.value
@@ -443,7 +443,7 @@ const batchReject = () => {
   if (selectedRowKeys.value.length === 0) return
   Modal.confirm({
     title: '批量驳回',
-    content: `确定要驳回选中的 ${selectedRowKeys.value.length} 条知识条目吗？`,
+    content: `确定要驳回选中的 ${selectedRowKeys.value.length} 条制度条目吗？`,
     async onOk() {
       const data: ReviewBatchRequest = {
         knowledge_ids: selectedRowKeys.value

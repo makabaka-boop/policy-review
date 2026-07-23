@@ -9,7 +9,7 @@ class ReviewRequest(BaseModel):
 
 
 class ReviewBatchRequest(BaseModel):
-    knowledge_ids: List[int] = Field(..., description="知识条目ID列表")
+    knowledge_ids: List[int] = Field(..., description="制度条目ID列表")
     remark: Optional[str] = Field(None, description="备注")
 
 

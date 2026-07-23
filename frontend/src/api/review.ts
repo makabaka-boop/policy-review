@@ -1,4 +1,4 @@
-import request, { type ApiResponse } from './request'
+import request from './request'
 import type { KnowledgeItem, KnowledgeListResponse } from './knowledge'
 
 export interface ReviewRequest {
@@ -11,24 +11,19 @@ export interface ReviewBatchRequest {
   remark?: string
 }
 
-export interface ReviewStatistics {
-  pending_count: number
-  approved_count: number
-  rejected_count: number
-  upcoming_count: number
-  overdue_count: number
-}
-
 export const getPendingList = (params: {
   page?: number
   page_size?: number
-  review_expiry_status?: string
 }) => {
   return request.get<any, ApiResponse<KnowledgeListResponse>>('/review/pending', { params })
 }
 
 export const getStatistics = () => {
-  return request.get<any, ApiResponse<ReviewStatistics>>('/review/statistics')
+  return request.get<any, ApiResponse<{
+    pending_count: number
+    approved_count: number
+    rejected_count: number
+  }>>('/review/statistics')
 }
 
 export const approveKnowledge = (id: number, data: ReviewRequest = {}) => {

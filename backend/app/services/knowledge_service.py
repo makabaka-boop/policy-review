@@ -136,7 +136,7 @@ class KnowledgeService:
         if not knowledge:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="知识条目不存在"
+                detail="制度条目不存在"
             )
         
         is_read = None
@@ -173,12 +173,12 @@ class KnowledgeService:
         if not category:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="分类不存在"
+                detail="制度目录不存在"
             )
         if not category.is_active:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="该分类已停用"
+                detail="该制度目录已停用"
             )
         
         valid_cycles = ['1month', '3months', '6months', '1year', 'never']
@@ -205,13 +205,13 @@ class KnowledgeService:
         if not knowledge:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="知识条目不存在"
+                detail="制度条目不存在"
             )
         
         if knowledge.submitter_id != user_id:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="只能编辑自己提交的知识条目"
+                detail="只能编辑自己提交的制度条目"
             )
         
         if knowledge_data.title is not None:
@@ -223,12 +223,12 @@ class KnowledgeService:
             if not category:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
-                    detail="分类不存在"
+                    detail="制度目录不存在"
                 )
             if not category.is_active:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="该分类已停用"
+                    detail="该制度目录已停用"
                 )
             knowledge.category_id = knowledge_data.category_id
         
@@ -250,13 +250,13 @@ class KnowledgeService:
         if not knowledge:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="知识条目不存在"
+                detail="制度条目不存在"
             )
         
         if knowledge.submitter_id != user_id:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="只能删除自己提交的知识条目"
+                detail="只能删除自己提交的制度条目"
             )
         
         db.query(ReadingStatus).filter(ReadingStatus.knowledge_id == knowledge_id).delete()

@@ -5,7 +5,7 @@ from backend.app.api import api_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    description="办公知识分类管理系统API",
+    description="企业制度知识复核、阅读确认与到期复审API",
     version="1.0.0"
 )
 

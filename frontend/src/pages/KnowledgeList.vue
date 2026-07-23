@@ -47,7 +47,7 @@
                 @click="openCreateModal"
                 v-if="!userStore.hasRole('admin')"
               >
-                <PlusOutlined /> 提交知识
+                <PlusOutlined /> 提交制度
               </a-button>
               <a-button @click="loadKnowledge">
                 <ReloadOutlined /> 刷新
@@ -65,7 +65,7 @@
 
           <div v-if="selectedCategory" class="selected-info">
             <a-alert
-              :message="`当前分类: ${selectedCategory.name}`"
+              :message="`当前目录: ${selectedCategory.name}`"
               type="info"
               show-icon
             >
@@ -136,7 +136,7 @@
 
     <a-modal
       v-model:open="detailModalVisible"
-      title="知识详情"
+      title="制度详情"
       width="800px"
       :footer="null"
     >
@@ -166,7 +166,7 @@
 
     <a-modal
       v-model:open="createModalVisible"
-      title="提交知识条目"
+      title="提交制度条目"
       width="700px"
       @ok="handleSubmit"
       :confirm-loading="submitting"
@@ -178,13 +178,13 @@
         layout="vertical"
       >
         <a-form-item label="标题" name="title">
-          <a-input v-model:value="formData.title" placeholder="请输入知识标题" />
+          <a-input v-model:value="formData.title" placeholder="请输入制度标题" />
         </a-form-item>
         <a-form-item label="分类" name="category_id">
           <a-tree-select
             v-model:value="formData.category_id"
             :tree-data="treeSelectData"
-            placeholder="请选择分类"
+            placeholder="请选择制度目录"
             style="width: 100%"
             :field-names="{ children: 'children', label: 'name', value: 'id' }"
             tree-default-expand-all
@@ -194,7 +194,7 @@
           <a-textarea
             v-model:value="formData.content"
             :rows="10"
-            placeholder="请输入知识内容，支持HTML格式"
+            placeholder="请输入制度内容，支持HTML格式"
           />
         </a-form-item>
         <a-form-item label="建议复核周期" name="suggested_review_cycle">

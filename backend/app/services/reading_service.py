@@ -13,7 +13,7 @@ class ReadingService:
         if not knowledge:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="知识条目不存在"
+                detail="制度条目不存在"
             )
         
         existing = db.query(ReadingStatus).filter(

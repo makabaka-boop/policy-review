@@ -150,7 +150,7 @@ class CategoryService:
         if knowledge_count > 0:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="该分类下有知识条目，无法删除"
+                detail="该制度目录下有制度条目，无法删除"
             )
         
         db_summary = db.query(NodeSummary).filter(NodeSummary.category_id == category_id).first()

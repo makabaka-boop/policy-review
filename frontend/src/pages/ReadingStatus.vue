@@ -42,7 +42,7 @@
         <a-col :span="8">
           <a-card size="small">
             <a-statistic
-              title="已读"
+              title="已确认"
               :value="stats.read"
               :value-style="{ color: '#52c41a' }"
             />
@@ -51,7 +51,7 @@
         <a-col :span="8">
           <a-card size="small">
             <a-statistic
-              title="未读"
+              title="未确认"
               :value="stats.unread"
               :value-style="{ color: '#f5222d' }"
             />
@@ -68,8 +68,8 @@
       >
         <template #bodyCell="{ column, record }">
           <template v-else-if="column.key === 'is_read'">
-            <a-tag v-if="record.is_read" color="green">已读</a-tag>
-            <a-tag v-else color="red">未读</a-tag>
+            <a-tag v-if="record.is_read" color="green">已确认</a-tag>
+            <a-tag v-else color="red">未确认</a-tag>
           </template>
           <template v-else-if="column.key === 'review_expiry_status'">
             <a-tag v-if="record.review_expiry_status === 'normal'" color="green">正常</a-tag>
@@ -90,14 +90,14 @@
                 v-if="!record.is_read"
                 @click="handleMarkRead(record.knowledge_id)"
               >
-                标记已读
+                标记已确认
               </a-button>
               <a-button
                 size="small"
                 v-else
                 @click="handleMarkUnread(record.knowledge_id)"
               >
-                标记未读
+                标记未确认
               </a-button>
             </a-space>
           </template>
@@ -107,7 +107,7 @@
 
     <a-modal
       v-model:open="detailModalVisible"
-      title="知识详情"
+      title="制度详情"
       width="800px"
       :footer="null"
     >
@@ -169,10 +169,10 @@ const pagination = reactive({
 
 const columns = [
   { title: 'ID', dataIndex: 'id', key: 'id', width: 70 },
-  { title: '知识标题', dataIndex: 'knowledge_title', key: 'knowledge_title', ellipsis: true },
-  { title: '阅读状态', key: 'is_read', width: 100 },
+  { title: '制度标题', dataIndex: 'knowledge_title', key: 'knowledge_title', ellipsis: true },
+  { title: '确认状态', key: 'is_read', width: 100 },
   { title: '复核到期', key: 'review_expiry_status', width: 100 },
-  { title: '阅读时间', key: 'read_at', width: 180 },
+  { title: '确认时间', key: 'read_at', width: 180 },
   { title: '操作', key: 'action', width: 200, fixed: 'right' }
 ]
 

@@ -25,31 +25,31 @@ const routes: RouteRecordRaw[] = [
         path: 'knowledge',
         name: 'Knowledge',
         component: () => import('@/pages/KnowledgeList.vue'),
-        meta: { title: '知识条目', icon: 'BookOutlined', roles: ['admin', 'employee', 'supervisor'] }
+        meta: { title: '制度条目', icon: 'BookOutlined', roles: ['admin', 'employee', 'supervisor'] }
       },
       {
         path: 'my-knowledge',
         name: 'MyKnowledge',
         component: () => import('@/pages/MyKnowledge.vue'),
-        meta: { title: '我的知识', icon: 'FileTextOutlined', roles: ['employee', 'supervisor'] }
+        meta: { title: '我的提交', icon: 'FileTextOutlined', roles: ['employee', 'supervisor'] }
       },
       {
         path: 'reading',
         name: 'Reading',
         component: () => import('@/pages/ReadingStatus.vue'),
-        meta: { title: '阅读记录', icon: 'ReadOutlined', roles: ['admin', 'employee', 'supervisor'] }
+        meta: { title: '阅读确认', icon: 'ReadOutlined', roles: ['admin', 'employee', 'supervisor'] }
       },
       {
         path: 'review',
         name: 'Review',
         component: () => import('@/pages/ReviewList.vue'),
-        meta: { title: '复核管理', icon: 'AuditOutlined', roles: ['supervisor'] }
+        meta: { title: '到期复核', icon: 'AuditOutlined', roles: ['supervisor'] }
       },
       {
         path: 'categories',
         name: 'Categories',
         component: () => import('@/pages/CategoryManagement.vue'),
-        meta: { title: '分类管理', icon: 'FolderOutlined', roles: ['admin'] }
+        meta: { title: '制度目录', icon: 'FolderOutlined', roles: ['admin'] }
       },
       {
         path: 'groups',
@@ -98,7 +98,7 @@ router.beforeEach(async (to, from, next) => {
     return
   }
 
-  document.title = to.meta.title ? `${to.meta.title} - 知识分类管理系统` : '知识分类管理系统'
+  document.title = to.meta.title ? `${to.meta.title} - 企业制度知识复核与阅读追踪系统` : '企业制度知识复核与阅读追踪系统'
   next()
 })
 

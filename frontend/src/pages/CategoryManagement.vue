@@ -157,7 +157,7 @@
       :confirm-loading="submitting"
     >
       <p v-if="selectedCategory">
-        确定要将 <strong>{{ selectedCategory.name }}</strong> 及其所有子节点的知识条目合并到以下分类吗？
+        确定要将 <strong>{{ selectedCategory.name }}</strong> 及其所有子节点的制度条目合并到以下目录吗？
         原分类将被删除。
       </p>
       <a-form layout="vertical">
